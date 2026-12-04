@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rules",
+  "title": "Rules",
+  "description": "ui.md and the shared base for AGENTS.md.",
+  "files": [
+    {
+      "path": "registry/montalux/rules/ui.md",
+      "content": "# UI.md\n- Nur Komponenten aus components/ui, Farben nur aus dem Theme\n- Jeder Screen folgt einem Muster: Liste, Detail, Formular, Übersicht\n- Eine Primäraktion pro Screen\n- Listen als Tabelle, keine Card-Raster\n- Keine Verläufe, Schmuck-Icons oder KPI-Kacheln ohne Entscheidungsnutzen\n- Jede Ansicht hat Leer-, Lade- und Fehlerzustand\n- Schweizer Formate: 04.12.2026, CHF 1'060.00\n- Optische Basis ist das Portfolio-Dashboard: Montalux Mono, DM Sans, Werte aus `portfolio-dashboard/design/tokens.json`. Umsetzung über die semantischen shadcn-Variablen aus `@montalux/theme`, nicht über `mono-*`-Klassen oder Hex-Farben\n",
+      "type": "registry:file",
+      "target": "~/ui.md"
+    },
+    {
+      "path": "registry/montalux/rules/AGENTS.base.md",
+      "content": "# Montalux: gemeinsame Regeln für interne Tools\n\nBasis für das `AGENTS.md` jeder App. App-spezifische Regeln kommen im App-Repo dazu.\n\n- Plattform-Spec: `~/Developer/Montalux/spec-plattform-interne-tools.md`. Bei Widerspruch gilt sie.\n- `ui.md` gilt für jeden Screen.\n- Theme, App-Shell, Tabellen, Zustände und Formatierung nur aus der Registry `@montalux` (`npx shadcn@latest add @montalux/<name>`), nicht lokal nachbauen.\n- Nur semantische Klassen (`bg-primary`, `text-muted-foreground`, `bg-status-ok`). Keine Hex-Werte, keine eigenen Farbvariablen, kein zweites UI-Kit, kein Dark Mode.\n- Briefe und PDFs im Stil Montalux Legacy mit `@montalux/print-letter`.\n- RLS ist die Sicherheitsgrenze, keine Berechtigungslogik nur im Frontend.\n- Keine Secrets und keine echten Personendaten in Repo, Seeds oder Tests (revDSG).\n- Code, IDs und Commits Englisch, 2 Leerzeichen. UI-Texte Deutsch (Schweiz): kein ß, Umlaute ä/ö/ü, Datum 04.12.2026, Beträge CHF 1'060.00, Zeitzone Europe/Zurich.\n",
+      "type": "registry:file",
+      "target": "~/AGENTS.base.md"
+    }
+  ],
+  "type": "registry:file"
+}

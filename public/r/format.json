@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "format",
+  "title": "Formats",
+  "description": "formatCHF (CHF 1'060.00), formatDate (04.12.2026), formatDateLong, todayZurich; time zone Europe/Zurich.",
+  "files": [
+    {
+      "path": "registry/montalux/lib/format.ts",
+      "content": "// Swiss formats for all Montalux apps: CHF 1'060.00, 04.12.2026, time zone Europe/Zurich.\n\nconst ZONE = 'Europe/Zurich'\n\nexport function formatThousands(n: number): string {\n  const [int, dec] = String(Math.abs(n)).split('.')\n  const grouped = int.replace(/\\B(?=(\\d{3})+(?!\\d))/g, \"'\")\n  return `${n < 0 ? '−' : ''}${grouped}${dec ? '.' + dec : ''}`\n}\n\n// decimals: 2 (default, CHF 1'060.00), 0 (CHF 1'060) or 'auto' (Rappen only when present: CHF 5'400, CHF 1'234.50)\nexport function formatCHF(value: number | null | undefined, decimals: 0 | 2 | 'auto' = 2): string {\n  if (value === null || value === undefined) return ''\n  const cents = Math.round(value * 100)\n  const abs = Math.abs(cents)\n  const francs = Math.trunc(abs / 100)\n  const rappen = abs % 100\n  const sign = cents < 0 ? '−' : ''\n  const showRappen = decimals === 2 || (decimals === 'auto' && rappen !== 0)\n  const whole = decimals === 0 ? Math.round(abs / 100) : francs\n  return `CHF ${sign}${formatThousands(whole)}${showRappen ? '.' + String(rappen).padStart(2, '0') : ''}`\n}\n\nfunction parts(value: string | Date) {\n  // Plain dates (YYYY-MM-DD) carry no time zone: take them as they are\n  if (typeof value === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(value)) {\n    const [y, m, d] = value.split('-').map(Number)\n    return { y, m, d }\n  }\n  const p = new Intl.DateTimeFormat('de-CH', { timeZone: ZONE, year: 'numeric', month: 'numeric', day: 'numeric' })\n    .formatToParts(typeof value === 'string' ? new Date(value) : value)\n  const get = (t: string) => Number(p.find(x => x.type === t)?.value)\n  return { y: get('year'), m: get('month'), d: get('day') }\n}\n\n// 04.12.2026\nexport function formatDate(value: string | Date | null | undefined): string {\n  if (!value) return ''\n  const { y, m, d } = parts(value)\n  return `${String(d).padStart(2, '0')}.${String(m).padStart(2, '0')}.${y}`\n}\n\nconst MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']\n\n// 4. Dezember 2026\nexport function formatDateLong(value: string | Date | null | undefined): string {\n  if (!value) return ''\n  const { y, m, d } = parts(value)\n  return `${d}. ${MONTHS[m - 1]} ${y}`\n}\n\n// Today as YYYY-MM-DD in Europe/Zurich\nexport function todayZurich(): string {\n  const { y, m, d } = parts(new Date())\n  return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`\n}\n",
+      "type": "registry:lib",
+      "target": "lib/montalux/format.ts"
+    }
+  ],
+  "type": "registry:lib"
+}

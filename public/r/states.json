@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "states",
+  "title": "States",
+  "description": "Loading, empty, error and no-access states.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "registry/montalux/components/states.tsx",
+      "content": "import { Loader2 } from 'lucide-react'\nimport { cn } from '@/lib/utils'\n\n// Empty, loading, error and no-access states: every view has them (ui.md)\n\nexport function LoadingState({ className, label = 'Wird geladen' }: { className?: string; label?: string }) {\n  return (\n    <div role=\"status\" className={cn('flex items-center justify-center gap-2 py-12 text-sm text-muted-foreground', className)}>\n      <Loader2 className=\"size-4 animate-spin\" aria-hidden />\n      <span>{label}</span>\n    </div>\n  )\n}\n\nexport function EmptyState({ children, className }: { children: React.ReactNode; className?: string }) {\n  return <p className={cn('py-6 text-sm text-muted-foreground', className)}>{children}</p>\n}\n\nexport function ErrorState({ message, className }: { message: string; className?: string }) {\n  return (\n    <div role=\"alert\" className={cn('rounded-md border border-destructive/40 bg-destructive/5 px-4 py-3 text-sm text-destructive', className)}>\n      {message}\n    </div>\n  )\n}\n\nexport function NoAccessState({ email, contact = 'Pascal', className }: { email?: string | null; contact?: string; className?: string }) {\n  return (\n    <div className={cn('rounded-md border bg-card px-4 py-6 text-sm', className)}>\n      <p className=\"font-medium\">Kein Zugriff</p>\n      <p className=\"mt-1 text-muted-foreground\">\n        {email ? <>Der Benutzer {email} ist für diese App nicht freigeschaltet. </> : null}\n        Bitte bei {contact} melden.\n      </p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/montalux/states.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

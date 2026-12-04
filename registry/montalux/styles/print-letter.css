@@ -1,0 +1,113 @@
+/* Letters and PDFs in the style of Montalux Legacy (black and white, Avenir). A4, measures in mm. */
+
+@page {
+  size: A4;
+  margin: 0; /* no browser header and footer */
+}
+
+.druck {
+  --rand-links: 25mm;
+  --rand-rechts: 22mm;
+  background: #e5e5e5;
+  min-height: 100vh;
+  padding: 8mm 0;
+  color: #000;
+  font-family: "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif;
+  font-size: 10pt;
+  line-height: 1.4;
+}
+
+.druck-aktionen {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 6mm;
+}
+
+.blatt {
+  position: relative;
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  background: #fff;
+  box-shadow: 0 1px 6px rgb(0 0 0 / 0.2);
+  padding: 0 var(--rand-rechts) 0 var(--rand-links);
+  box-sizing: border-box;
+}
+
+.seiten { width: 100%; border-collapse: collapse; }
+.seiten > thead > tr > td, .seiten > tfoot > tr > td, .seiten > tbody > tr > td { padding: 0; }
+.rand-oben { height: 17mm; }
+.rand-unten { height: 24mm; }
+
+.logo { display: block; width: 56mm; margin-left: 1mm; }
+
+.adressfeld {
+  margin: 18mm 0 0 87mm; /* left edge 112 mm from the sheet: right window envelope */
+  min-height: 27mm;
+}
+.absenderzeile { font-size: 7pt; text-decoration: underline; margin-bottom: 2.5mm; }
+.empfaenger { white-space: pre-line; font-size: 10.5pt; }
+
+.ort-datum { margin: 4mm 0 4mm; }
+.nummer { font-size: 14pt; margin: 0 0 2mm; }
+.titel { font-size: 15pt; font-weight: 600; margin: 0 0 2mm; }
+.zwischentitel { font-size: 10.5pt; font-weight: 700; margin: 5mm 0 1mm; }
+.absatz { margin: 0 0 3mm; white-space: pre-line; }
+
+.positionen, .ergaenzungen table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; }
+.positionen thead th, .ergaenzungen th {
+  background: #000; color: #fff; font-weight: 600; text-align: left; padding: 1mm 1.5mm;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.positionen td, .ergaenzungen td { padding: 1.5mm; border-bottom: 0.3mm solid #000; vertical-align: top; }
+.positionen .nr { width: 6mm; font-weight: 700; }
+.positionen .zahl { text-align: right; white-space: nowrap; }
+.positionen th.zahl { text-align: right; }
+.positionen .beschreibung { white-space: pre-line; }
+.positionen .total td { font-weight: 700; border-top: 0.9mm double #000; border-bottom: 0.3mm solid #000; }
+.positionen tr, .ergaenzungen tr { break-inside: avoid; }
+.positionen thead, .ergaenzungen thead { display: table-header-group; }
+
+.druck .ergaenzungen th, .druck .ergaenzungen td { border: 0; }
+.druck .ergaenzungen td { border-bottom: 0.3mm solid #000; }
+.druck .ergaenzungen th:not([align]), .druck .ergaenzungen td:not([align]) { text-align: left; }
+.ergaenzungen p { margin: 0 0 3mm; }
+.ergaenzungen h1, .ergaenzungen h2, .ergaenzungen h3 { font-size: 10.5pt; font-weight: 700; margin: 4mm 0 1mm; }
+.ergaenzungen ul, .ergaenzungen ol { margin: 0 0 3mm 5mm; list-style: revert; }
+.ergaenzungen strong { font-weight: 700; }
+
+.schluss { break-inside: avoid; margin-top: 4mm; }
+.gruss { margin: 6mm 0 0; }
+.absender { margin: 0; }
+
+.fusszeile {
+  position: absolute;
+  left: var(--rand-links);
+  bottom: 10mm;
+  font-size: 7pt;
+  line-height: 1.5;
+}
+.trenner { margin: 0 1.5mm; }
+
+.wasserzeichen {
+  position: absolute;
+  top: 120mm;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 90pt;
+  font-weight: 700;
+  color: rgb(0 0 0 / 0.07);
+  transform: rotate(-30deg);
+  pointer-events: none;
+}
+
+@media print {
+  :root, body { background: #fff !important; } /* daisyUI paints the theme colour on :root */
+  .druck { background: none; padding: 0; min-height: 0; }
+  .druck-aktionen { display: none; }
+  .blatt { box-shadow: none; margin: 0; min-height: 0; }
+  /* fixed elements repeat on every page */
+  .fusszeile, .wasserzeichen { position: fixed; }
+}

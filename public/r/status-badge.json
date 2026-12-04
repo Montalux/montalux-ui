@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-badge",
+  "title": "Status badge",
+  "description": "Status as text with a coloured dot (ok, warn, danger, none, neutral).",
+  "files": [
+    {
+      "path": "registry/montalux/components/status-badge.tsx",
+      "content": "import { cn } from '@/lib/utils'\n\nexport type StatusTone = 'ok' | 'warn' | 'danger' | 'none' | 'neutral'\n\nconst DOT: Record<StatusTone, string> = {\n  ok: 'bg-status-ok',\n  warn: 'bg-status-warn',\n  danger: 'bg-status-danger',\n  none: 'bg-status-none',\n  neutral: 'bg-muted-foreground',\n}\n\n// Status as text with a coloured dot; the colour is never the only signal\nexport function StatusBadge({ tone, children, className }: { tone: StatusTone; children: React.ReactNode; className?: string }) {\n  return (\n    <span className={cn('inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border bg-card px-2 py-0.5 text-xs font-medium', className)}>\n      <span className={cn('size-2 rounded-full', DOT[tone])} aria-hidden />\n      {children}\n    </span>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/montalux/status-badge.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

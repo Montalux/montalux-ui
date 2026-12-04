@@ -1,0 +1,52 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme",
+  "title": "Montalux Mono",
+  "description": "App theme Montalux Mono (portfolio-dashboard/design/tokens.json) as semantic shadcn variables, status colours, DM Sans served locally.",
+  "dependencies": [
+    "@fontsource-variable/dm-sans"
+  ],
+  "cssVars": {
+    "theme": {
+      "font-sans": "\"DM Sans Variable\", \"DM Sans\", Arial, sans-serif",
+      "color-status-ok": "var(--status-ok)",
+      "color-status-warn": "var(--status-warn)",
+      "color-status-danger": "var(--status-danger)",
+      "color-status-none": "var(--status-none)"
+    },
+    "light": {
+      "radius": "0.75rem",
+      "background": "#f4f7fa",
+      "foreground": "#171e26",
+      "card": "#ffffff",
+      "card-foreground": "#171e26",
+      "popover": "#ffffff",
+      "popover-foreground": "#171e26",
+      "primary": "#171e26",
+      "primary-foreground": "#f4f7fa",
+      "secondary": "#e6ebf0",
+      "secondary-foreground": "#171e26",
+      "muted": "#eef2f6",
+      "muted-foreground": "#5a6572",
+      "accent": "#e6ebf0",
+      "accent-foreground": "#171e26",
+      "destructive": "#d9473f",
+      "border": "#d9e0e7",
+      "input": "#d9e0e7",
+      "ring": "#475b6e",
+      "chart-1": "#475b6e",
+      "chart-2": "#a9bccd",
+      "chart-3": "#6f7782",
+      "chart-4": "#c9d3dd",
+      "chart-5": "#171e26",
+      "status-ok": "#2fa66a",
+      "status-warn": "#e2a92b",
+      "status-danger": "#d9473f",
+      "status-none": "#c5cdd0"
+    }
+  },
+  "css": {
+    "@import \"@fontsource-variable/dm-sans\"": {}
+  },
+  "type": "registry:theme"
+}
