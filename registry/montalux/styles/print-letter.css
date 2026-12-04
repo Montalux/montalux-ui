@@ -104,7 +104,7 @@
 }
 
 @media print {
-  :root, body { background: #fff !important; } /* daisyUI paints the theme colour on :root */
+  :root, body { background: #fff !important; } /* the app theme paints its background on :root and body */
   .druck { background: none; padding: 0; min-height: 0; }
   .druck-aktionen { display: none; }
   .blatt { box-shadow: none; margin: 0; min-height: 0; }
