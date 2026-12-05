@@ -2,7 +2,7 @@
 
 Basis für das `AGENTS.md` jeder App. App-spezifische Regeln kommen im App-Repo dazu.
 
-- Plattform-Spec: `~/Developer/Montalux/spec-plattform-interne-tools.md`. Bei Widerspruch gilt sie.
+- Plattform-Spec: `~/Developer/Montalux/montalux-business-db/docs/spec-plattform-interne-tools.md`. Bei Widerspruch gilt sie.
 - `ui.md` gilt für jeden Screen.
 - Theme, App-Shell, Tabellen, Zustände und Formatierung nur aus der Registry `@montalux` (`npx shadcn@latest add @montalux/<name>`), nicht lokal nachbauen.
 - Nur semantische Klassen (`bg-primary`, `text-muted-foreground`, `bg-status-ok`). Keine Hex-Werte, keine eigenen Farbvariablen, kein zweites UI-Kit, kein Dark Mode.
