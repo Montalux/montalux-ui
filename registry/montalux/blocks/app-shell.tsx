@@ -78,6 +78,19 @@ export function AppShell({ appName, nav = [], apps = [], user, onLogout, childre
   )
 }
 
+// Login and other screens without the band: Montalux logo above a centred card
+export function AuthLayout({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="flex min-h-svh flex-col items-center justify-center gap-8 bg-background px-4 py-10 text-foreground">
+      <img src={`${import.meta.env.BASE_URL}montalux-logo.svg`} alt="Montalux" className="h-9 w-auto" />
+      <div className="w-full max-w-sm rounded-lg border bg-card p-8 text-card-foreground">
+        <h1 className="mb-6 text-center text-2xl font-bold">{title}</h1>
+        {children}
+      </div>
+    </div>
+  )
+}
+
 // Page title with one primary action (ui.md: one primary action per screen)
 export function PageHeader({ title, description, actions, className }: {
   title: React.ReactNode

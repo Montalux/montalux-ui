@@ -100,7 +100,7 @@
       "name": "app-shell",
       "type": "registry:block",
       "title": "App shell",
-      "description": "Navy band as in the portfolio: Montalux logo top left, logout and name top right, app name and navigation below; PageHeader and Section for the content.",
+      "description": "Navy band as in the portfolio (logo top left, logout and name top right, app name and navigation below), AuthLayout for the login, PageHeader and Section.",
       "dependencies": [
         "react-router-dom",
         "lucide-react"
@@ -116,6 +116,11 @@
           "path": "registry/montalux/assets/montalux-logo-white.svg",
           "type": "registry:file",
           "target": "~/public/montalux-logo-white.svg"
+        },
+        {
+          "path": "registry/montalux/assets/montalux-logo.svg",
+          "type": "registry:file",
+          "target": "~/public/montalux-logo.svg"
         }
       ]
     },
