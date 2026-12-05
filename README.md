@@ -13,10 +13,10 @@ shadcn registry `@montalux` for Montalux internal tools. Public on purpose: cont
 | `print-letter` | Print CSS for letters (Montalux Legacy) |
 | `rules` | `ui.md` and `AGENTS.base.md` |
 
-Build: `npm run build` writes `public/r/*.json`. Install in an app (once the registry is published):
+Build: `npm run build` writes `public/r/*.json`. Install in an app (published on GitHub Pages from `main`):
 
 ```json
-{ "registries": { "@montalux": "https://montalux.github.io/montalux-ui/r/{name}.json" } }
+{ "registries": { "@montalux": "https://montalux.github.io/montalux-ui/public/r/{name}.json" } }
 ```
 
 ```bash

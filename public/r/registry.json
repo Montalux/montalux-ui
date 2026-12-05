@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "montalux",
-  "homepage": "https://github.com/Montalux/montalux-ui",
+  "homepage": "https://montalux.github.io/montalux-ui/",
   "items": [
     {
       "name": "theme",
