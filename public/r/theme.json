@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "theme",
   "title": "Montalux Mono",
-  "description": "App theme Montalux Mono (portfolio-dashboard/design/tokens.json) as semantic shadcn variables, status colours, DM Sans served locally.",
+  "description": "App theme Montalux Mono (portfolio-dashboard/design/tokens.json) as semantic shadcn variables, status colours, highlight (accent on light ground), band-* for the navy band, DM Sans served locally.",
   "dependencies": [
     "@fontsource-variable/dm-sans"
   ],
@@ -12,7 +12,13 @@
       "color-status-ok": "var(--status-ok)",
       "color-status-warn": "var(--status-warn)",
       "color-status-danger": "var(--status-danger)",
-      "color-status-none": "var(--status-none)"
+      "color-status-none": "var(--status-none)",
+      "color-highlight": "var(--highlight)",
+      "color-band-surface": "var(--band-surface)",
+      "color-band-border": "var(--band-border)",
+      "color-band-muted": "var(--band-muted)",
+      "color-band-subtle": "var(--band-subtle)",
+      "color-band-accent": "var(--band-accent)"
     },
     "light": {
       "radius": "0.75rem",
@@ -42,7 +48,13 @@
       "status-ok": "#2fa66a",
       "status-warn": "#e2a92b",
       "status-danger": "#d9473f",
-      "status-none": "#c5cdd0"
+      "status-none": "#c5cdd0",
+      "highlight": "#475b6e",
+      "band-surface": "#1f2a35",
+      "band-border": "#2e4559",
+      "band-muted": "#c9d3dd",
+      "band-subtle": "#8c929c",
+      "band-accent": "#a9bccd"
     }
   },
   "css": {

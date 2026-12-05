@@ -4,7 +4,7 @@ shadcn registry `@montalux` for Montalux internal tools. Public on purpose: cont
 
 | Item | Content |
 |---|---|
-| `theme` | Montalux Mono as semantic shadcn variables, status colours (`bg-status-ok` etc.), DM Sans served locally |
+| `theme` | Montalux Mono as semantic shadcn variables, status colours (`bg-status-ok` etc.), `highlight` (accent on light ground), `band-*` (navy band), DM Sans served locally |
 | `format` | `formatCHF`, `formatDate`, `formatDateLong`, `todayZurich` |
 | `states` | Loading, empty, error, no access |
 | `status-badge` | Status as text with a coloured dot |
