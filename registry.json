@@ -8,7 +8,9 @@
       "type": "registry:theme",
       "title": "Montalux Mono",
       "description": "App theme Montalux Mono (portfolio-dashboard/design/tokens.json) as semantic shadcn variables, status colours, DM Sans served locally.",
-      "dependencies": ["@fontsource-variable/dm-sans"],
+      "dependencies": [
+        "@fontsource-variable/dm-sans"
+      ],
       "cssVars": {
         "theme": {
           "font-sans": "\"DM Sans Variable\", \"DM Sans\", Arial, sans-serif",
@@ -58,7 +60,11 @@
       "title": "Formats",
       "description": "formatCHF (CHF 1'060.00), formatDate (04.12.2026), formatDateLong, todayZurich; time zone Europe/Zurich.",
       "files": [
-        { "path": "registry/montalux/lib/format.ts", "type": "registry:lib", "target": "lib/montalux/format.ts" }
+        {
+          "path": "registry/montalux/lib/format.ts",
+          "type": "registry:lib",
+          "target": "lib/montalux/format.ts"
+        }
       ]
     },
     {
@@ -66,9 +72,15 @@
       "type": "registry:component",
       "title": "States",
       "description": "Loading, empty, error and no-access states.",
-      "dependencies": ["lucide-react"],
+      "dependencies": [
+        "lucide-react"
+      ],
       "files": [
-        { "path": "registry/montalux/components/states.tsx", "type": "registry:component", "target": "components/montalux/states.tsx" }
+        {
+          "path": "registry/montalux/components/states.tsx",
+          "type": "registry:component",
+          "target": "components/montalux/states.tsx"
+        }
       ]
     },
     {
@@ -77,18 +89,34 @@
       "title": "Status badge",
       "description": "Status as text with a coloured dot (ok, warn, danger, none, neutral).",
       "files": [
-        { "path": "registry/montalux/components/status-badge.tsx", "type": "registry:component", "target": "components/montalux/status-badge.tsx" }
+        {
+          "path": "registry/montalux/components/status-badge.tsx",
+          "type": "registry:component",
+          "target": "components/montalux/status-badge.tsx"
+        }
       ]
     },
     {
       "name": "app-shell",
       "type": "registry:block",
       "title": "App shell",
-      "description": "Navy band with app name, navigation, app switcher and user; PageHeader and Section for the content.",
-      "dependencies": ["react-router-dom"],
-      "registryDependencies": ["button"],
+      "description": "Navy band as in the portfolio: Montalux logo top left, logout and name top right, app name and navigation below; PageHeader and Section for the content.",
+      "dependencies": [
+        "react-router-dom",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
       "files": [
-        { "path": "registry/montalux/blocks/app-shell.tsx", "type": "registry:component", "target": "components/montalux/app-shell.tsx" }
+        {
+          "path": "registry/montalux/blocks/app-shell.tsx",
+          "type": "registry:component",
+          "target": "components/montalux/app-shell.tsx"
+        },
+        {
+          "path": "registry/montalux/assets/montalux-logo-white.svg",
+          "type": "registry:file",
+          "target": "~/public/montalux-logo-white.svg"
+        }
       ]
     },
     {
@@ -96,11 +124,24 @@
       "type": "registry:block",
       "title": "Data table",
       "description": "Table with sorting, search and the empty, loading and error states.",
-      "dependencies": ["lucide-react"],
-      "registryDependencies": ["table", "input"],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "input"
+      ],
       "files": [
-        { "path": "registry/montalux/blocks/data-table.tsx", "type": "registry:component", "target": "components/montalux/data-table.tsx" },
-        { "path": "registry/montalux/components/states.tsx", "type": "registry:component", "target": "components/montalux/states.tsx" }
+        {
+          "path": "registry/montalux/blocks/data-table.tsx",
+          "type": "registry:component",
+          "target": "components/montalux/data-table.tsx"
+        },
+        {
+          "path": "registry/montalux/components/states.tsx",
+          "type": "registry:component",
+          "target": "components/montalux/states.tsx"
+        }
       ]
     },
     {
@@ -109,7 +150,11 @@
       "title": "Print letter",
       "description": "Print CSS for letters and PDFs in the style of Montalux Legacy (A4, black and white, Avenir). Source: print view of the Offerttool.",
       "files": [
-        { "path": "registry/montalux/styles/print-letter.css", "type": "registry:file", "target": "src/styles/print-letter.css" }
+        {
+          "path": "registry/montalux/styles/print-letter.css",
+          "type": "registry:file",
+          "target": "src/styles/print-letter.css"
+        }
       ]
     },
     {
@@ -118,8 +163,16 @@
       "title": "Rules",
       "description": "ui.md and the shared base for AGENTS.md.",
       "files": [
-        { "path": "registry/montalux/rules/ui.md", "type": "registry:file", "target": "~/ui.md" },
-        { "path": "registry/montalux/rules/AGENTS.base.md", "type": "registry:file", "target": "~/AGENTS.base.md" }
+        {
+          "path": "registry/montalux/rules/ui.md",
+          "type": "registry:file",
+          "target": "~/ui.md"
+        },
+        {
+          "path": "registry/montalux/rules/AGENTS.base.md",
+          "type": "registry:file",
+          "target": "~/AGENTS.base.md"
+        }
       ]
     }
   ]

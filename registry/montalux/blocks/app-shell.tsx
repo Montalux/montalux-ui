@@ -1,5 +1,5 @@
-import { NavLink, Outlet } from 'react-router-dom'
-import { Button } from '@/components/ui/button'
+import { Link, NavLink, Outlet } from 'react-router-dom'
+import { LogOut } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 export interface ShellNavItem {
@@ -14,12 +14,19 @@ export interface ShellApp {
   current?: boolean
 }
 
-// Navy band with app name, navigation, app switcher and user; content below.
+// Outline button on the navy band (like the portfolio's top row)
+const bandButton =
+  'inline-flex min-h-9 items-center gap-2 rounded-[10px] border border-primary-foreground/20 px-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-foreground/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
+
+const gutter = 'px-[clamp(16px,4vw,40px)]'
+
+// Navy band as in the portfolio: logo top left, account top right, app name and navigation below.
 // Renders <Outlet /> unless children are given.
 export function AppShell({ appName, nav = [], apps = [], user, onLogout, children }: {
   appName: string
   nav?: ShellNavItem[]
   apps?: ShellApp[]
+  // Display name of the logged-in person
   user?: string | null
   onLogout?: () => void
   children?: React.ReactNode
@@ -27,50 +34,44 @@ export function AppShell({ appName, nav = [], apps = [], user, onLogout, childre
   return (
     <div className="min-h-svh bg-background text-foreground">
       <header className="bg-primary text-primary-foreground">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-[clamp(16px,4vw,40px)] py-3">
-          <span className="text-lg font-bold">{appName}</span>
-          {nav.length > 0 && (
-            <nav aria-label="Hauptnavigation" className="order-last flex w-full flex-wrap gap-1 md:order-none md:w-auto">
-              {nav.map(n => (
-                <NavLink
-                  key={n.to}
-                  to={n.to}
-                  end={n.end}
-                  className={({ isActive }) => cn(
-                    'rounded-md px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary-foreground/10',
-                    isActive && 'bg-primary-foreground/15',
-                  )}
-                >
-                  {n.label}
-                </NavLink>
-              ))}
-            </nav>
-          )}
-          <div className="ml-auto flex items-center gap-3 text-sm">
-            {apps.length > 1 && (
-              <nav aria-label="Apps" className="hidden gap-1 sm:flex">
-                {apps.map(a => (
-                  <a
-                    key={a.href}
-                    href={a.href}
-                    aria-current={a.current ? 'page' : undefined}
-                    className={cn('rounded-md px-2 py-1 text-primary-foreground/70 hover:text-primary-foreground', a.current && 'text-primary-foreground underline underline-offset-4')}
-                  >
-                    {a.label}
-                  </a>
+        <div className={cn('mx-auto flex max-w-7xl flex-col gap-6 pt-6 pb-8', gutter)}>
+          <div className="flex items-center justify-between gap-4">
+            <Link to="/" className="rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+              <img src={`${import.meta.env.BASE_URL}montalux-logo-white.svg`} alt="Montalux" className="h-8 w-auto" />
+            </Link>
+            <div className="flex flex-wrap items-center justify-end gap-3">
+              {apps.length > 1 && (
+                <nav aria-label="Apps" className="hidden gap-2 sm:flex">
+                  {apps.map(a => (
+                    <a key={a.href} href={a.href} aria-current={a.current ? 'page' : undefined} className={cn(bandButton, a.current && 'bg-primary-foreground/10')}>
+                      {a.label}
+                    </a>
+                  ))}
+                </nav>
+              )}
+              {onLogout && (
+                <button type="button" className={cn(bandButton, 'px-2.5')} aria-label="Abmelden" title="Abmelden" onClick={onLogout}>
+                  <LogOut className="size-4" aria-hidden />
+                </button>
+              )}
+              {user && <span className="px-1 text-sm text-primary-foreground/70">{user}</span>}
+            </div>
+          </div>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <span className="text-[clamp(28px,5vw,36px)] leading-[1.05] font-bold">{appName}</span>
+            {nav.length > 0 && (
+              <nav aria-label="Hauptnavigation" className="flex flex-wrap gap-2">
+                {nav.map(n => (
+                  <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => cn(bandButton, isActive && 'border-primary-foreground/40 bg-primary-foreground/10')}>
+                    {n.label}
+                  </NavLink>
                 ))}
               </nav>
-            )}
-            {user && <span className="hidden text-primary-foreground/70 md:inline">{user}</span>}
-            {onLogout && (
-              <Button size="sm" variant="ghost" className="text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground" onClick={onLogout}>
-                Abmelden
-              </Button>
             )}
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-7xl px-[clamp(16px,4vw,40px)] py-8">
+      <main className={cn('mx-auto max-w-7xl py-8', gutter)}>
         {children ?? <Outlet />}
       </main>
     </div>
